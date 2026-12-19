@@ -14,7 +14,7 @@ public class MainView {
     private MainView() {}
     public static MainView getInstance() { return INSTANCE; }
 
-    private UserController userController = UserController.getInstance();
+    private final UserController userController = UserController.getInstance();
 
     public void startView(Scanner scanner) {
         boolean running = true;

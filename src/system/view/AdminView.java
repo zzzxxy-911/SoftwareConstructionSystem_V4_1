@@ -2,26 +2,31 @@ package system.view;
 
 import system.controller.*;
 import system.common.Result;
-import system.entity.User;
+import system.entity.*;
 import java.util.Scanner;
 
 /**
- * 管理员视图
+ * 管理员视图（V4.1 新增统计报表展示入口）
  */
+@SuppressWarnings("unused")
 public class AdminView {
+
     private static final AdminView INSTANCE = new AdminView();
     private AdminView() {}
-    public static AdminView getInstance() { return INSTANCE; }
+    public static AdminView getInstance() {
+        return INSTANCE;
+    }
 
-    private ResourceController resourceController = ResourceController.getInstance();
-    private ReserveController reserveController = ReserveController.getInstance();
+    private final ResourceController resourceController = ResourceController.getInstance();
+    private final ReserveController reserveController = ReserveController.getInstance();
 
     public void startView(Scanner scanner, User currentUser) {
         boolean running = true;
         while (running) {
             System.out.println("\n--- 管理员菜单 ---");
             System.out.println("1. 新增资源  2. 查询资源  3. 修改资源  4. 删除资源");
-            System.out.println("5. 查看全部预约  6. 审核预约  7. 条件查询预约  8. 注销");
+            System.out.println("5. 查看全部预约  6. 审核预约  7. 条件查询预约");
+            System.out.println("8. 数据统计报表  9. 注销");
             System.out.print("请输入：");
             String choice = scanner.nextLine();
 
@@ -33,12 +38,49 @@ public class AdminView {
                 case "5": printResult(reserveController.handleGetAllReserves()); break;
                 case "6": handleAuditReserve(scanner); break;
                 case "7": handleSearchReserves(scanner); break;
-                case "8": running = false; System.out.println("注销成功。"); break;
+                case "8": displayStatsMenu(scanner); break;
+                case "9": running = false; System.out.println("注销成功。"); break;
                 default: System.out.println("无效！");
             }
         }
     }
 
+    /**
+     * V4.1 新增：数据统计报表子菜单
+     * 职责：接收输入，调用 Controller，展示 Result
+     */
+    private void displayStatsMenu(Scanner scanner) {
+        boolean inStats = true;
+        while (inStats) {
+            System.out.println("\n--- 统计报表菜单 ---");
+            System.out.println("1. 查看所有资源预约统计报表");
+            System.out.println("2. 查看热门资源 TOP 排行");
+            System.out.println("3. 查看全部用户预约统计");
+            System.out.println("4. 查看全局预约状态汇总");
+            System.out.println("5. 返回管理员菜单");
+            System.out.print("请输入：");
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1": printResult(reserveController.handleResourceStats()); break;
+                case "2":
+                    System.out.print("请输入要展示的 TOP 条数：");
+                    try {
+                        int n = Integer.parseInt(scanner.nextLine());
+                        printResult(reserveController.handlePopularResourceRank(n));
+                    } catch (NumberFormatException e) {
+                        System.out.println("请输入合法的数字！");
+                    }
+                    break;
+                case "3": printResult(reserveController.handleUserStats()); break;
+                case "4": printResult(reserveController.handleGlobalStatusStats()); break;
+                case "5": inStats = false; break;
+                default: System.out.println("无效选项！");
+            }
+        }
+    }
+
+    // ================= 原有方法保持不变 =================
     private void handleAddResource(Scanner scanner) {
         System.out.print("名称："); String n = scanner.nextLine();
         System.out.print("类型："); String t = scanner.nextLine();

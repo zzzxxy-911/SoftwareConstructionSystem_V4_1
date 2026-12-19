@@ -10,7 +10,9 @@ public class FileUtil {
     public static List<User> loadUsers() {
         List<User> list = new ArrayList<>();
         File f = new File(PATH);
-        if (!f.exists()) return list;
+        if (!f.exists()) {
+            return list;
+        }
         try (BufferedReader r = new BufferedReader(new FileReader(f))) {
             String line;
             while ((line = r.readLine()) != null) {
@@ -21,13 +23,18 @@ public class FileUtil {
                     list.add(u);
                 }
             }
-        } catch (Exception e) { System.out.println(e.getMessage()); }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         return list;
     }
 
     public static void saveUser(User u) {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(PATH, true))) {
-            w.write(u.getUsername() + "," + u.getPassword() + "," + u.getRole() + "," + u.getRegisterTime()); w.newLine();
-        } catch (Exception e) { System.out.println(e.getMessage()); }
+            w.write(u.getUsername() + "," + u.getPassword() +
+                    "," + u.getRole() + "," + u.getRegisterTime()); w.newLine();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

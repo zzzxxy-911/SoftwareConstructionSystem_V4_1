@@ -12,7 +12,9 @@ public class ReserveFileUtil {
     public static List<ReserveRecord> loadReserves() {
         List<ReserveRecord> list = new ArrayList<>();
         File f = new File(PATH);
-        if (!f.exists()) return list;
+        if (!f.exists()) {
+            return list;
+        }
         try (BufferedReader r = new BufferedReader(new FileReader(f))) {
             String line;
             while ((line = r.readLine()) != null) {
@@ -22,12 +24,18 @@ public class ReserveFileUtil {
                             d[0], d[1], d[2], LocalDateTime.parse(d[3]), LocalDateTime.parse(d[4]),
                             LocalDateTime.parse(d[5]), ReserveStatus.valueOf(d[6]), d.length > 7 ? d[7] : ""
                     );
-                    if (d.length > 8 && !d[8].isEmpty()) record.setRejectReason(d[8]);
-                    if (d.length > 9 && !d[9].isEmpty()) record.setAuditTime(LocalDateTime.parse(d[9]));
+                    if (d.length > 8 && !d[8].isEmpty()) {
+                        record.setRejectReason(d[8]);
+                    }
+                    if (d.length > 9 && !d[9].isEmpty()) {
+                        record.setAuditTime(LocalDateTime.parse(d[9]));
+                    }
                     list.add(record);
                 }
             }
-        } catch (Exception e) { System.out.println("读取预约失败:" + e.getMessage()); }
+        } catch (Exception e) {
+            System.out.println("读取预约失败:" + e.getMessage());
+        }
         return list;
     }
 
@@ -42,6 +50,8 @@ public class ReserveFileUtil {
                         + r.getStatus().name() + "," + remark + "," + rejectReason + "," + auditTime);
                 w.newLine();
             }
-        } catch (Exception e) { System.out.println("保存预约失败:" + e.getMessage()); }
+        } catch (Exception e) {
+            System.out.println("保存预约失败:" + e.getMessage());
+        }
     }
 }

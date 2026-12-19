@@ -12,9 +12,11 @@ import system.service.UserService;
 public class UserController {
     private static final UserController INSTANCE = new UserController();
     private UserController() {}
-    public static UserController getInstance() { return INSTANCE; }
+    public static UserController getInstance() {
+        return INSTANCE;
+    }
 
-    private UserService userService = UserService.getInstance();
+    private final UserService userService = UserService.getInstance();
 
     public Result<User> handleLogin(String username, String password) {
         try {

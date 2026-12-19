@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 /**
  * 预约记录实体类
  */
+@SuppressWarnings("unused")
 public class ReserveRecord {
     private String recordId;
     private String resourceId;
@@ -33,26 +34,66 @@ public class ReserveRecord {
         this.remark = remark;
     }
 
-    public String getRecordId() { return recordId; }
-    public void setRecordId(String recordId) { this.recordId = recordId; }
-    public String getResourceId() { return resourceId; }
-    public void setResourceId(String resourceId) { this.resourceId = resourceId; }
-    public String getApplicantUsername() { return applicantUsername; }
-    public void setApplicantUsername(String applicantUsername) { this.applicantUsername = applicantUsername; }
-    public LocalDateTime getApplyTime() { return applyTime; }
-    public void setApplyTime(LocalDateTime applyTime) { this.applyTime = applyTime; }
-    public LocalDateTime getReserveStartTime() { return reserveStartTime; }
-    public void setReserveStartTime(LocalDateTime reserveStartTime) { this.reserveStartTime = reserveStartTime; }
-    public LocalDateTime getReserveEndTime() { return reserveEndTime; }
-    public void setReserveEndTime(LocalDateTime reserveEndTime) { this.reserveEndTime = reserveEndTime; }
-    public ReserveStatus getStatus() { return status; }
-    public void setStatus(ReserveStatus status) { this.status = status; }
-    public String getRemark() { return remark; }
-    public void setRemark(String remark) { this.remark = remark; }
-    public String getRejectReason() { return rejectReason; }
-    public void setRejectReason(String rejectReason) { this.rejectReason = rejectReason; }
-    public LocalDateTime getAuditTime() { return auditTime; }
-    public void setAuditTime(LocalDateTime auditTime) { this.auditTime = auditTime; }
+    public String getRecordId() {
+        return recordId;
+    }
+    public void setRecordId(String recordId) {
+        this.recordId = recordId;
+    }
+    public String getResourceId() {
+        return resourceId;
+    }
+    public void setResourceId(String resourceId) {
+        this.resourceId = resourceId;
+    }
+    public String getApplicantUsername() {
+        return applicantUsername;
+    }
+    public void setApplicantUsername(String applicantUsername) {
+        this.applicantUsername = applicantUsername;
+    }
+    public LocalDateTime getApplyTime() {
+        return applyTime;
+    }
+    public void setApplyTime(LocalDateTime applyTime) {
+        this.applyTime = applyTime;
+    }
+    public LocalDateTime getReserveStartTime() {
+        return reserveStartTime;
+    }
+    public void setReserveStartTime(LocalDateTime reserveStartTime) {
+        this.reserveStartTime = reserveStartTime;
+    }
+    public LocalDateTime getReserveEndTime() {
+        return reserveEndTime;
+    }
+    public void setReserveEndTime(LocalDateTime reserveEndTime) {
+        this.reserveEndTime = reserveEndTime;
+    }
+    public ReserveStatus getStatus() {
+        return status;
+    }
+    public void setStatus(ReserveStatus status) {
+        this.status = status;
+    }
+    public String getRemark() {
+        return remark;
+    }
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+    public String getRejectReason() {
+        return rejectReason;
+    }
+    public void setRejectReason(String rejectReason) {
+        this.rejectReason = rejectReason;
+    }
+    public LocalDateTime getAuditTime() {
+        return auditTime;
+    }
+    public void setAuditTime(LocalDateTime auditTime) {
+        this.auditTime = auditTime;
+    }
 
     @Override
     public String toString() {

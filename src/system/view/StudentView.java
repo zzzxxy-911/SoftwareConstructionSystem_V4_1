@@ -15,8 +15,8 @@ public class StudentView {
     private StudentView() {}
     public static StudentView getInstance() { return INSTANCE; }
 
-    private ResourceController resourceController = ResourceController.getInstance();
-    private ReserveController reserveController = ReserveController.getInstance();
+    private final ResourceController resourceController = ResourceController.getInstance();
+    private final ReserveController reserveController = ReserveController.getInstance();
 
     public void startView(Scanner scanner, User currentUser) {
         boolean running = true;
